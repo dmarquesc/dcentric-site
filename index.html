@@ -1,0 +1,1656 @@
+<!doctype html>
+
+<html lang="en">
+
+<head>
+
+  <!-- ==========================================================
+       01. WEBSITE CONFIGURATION AND SEO
+       Controls browser title, search descriptions and styling.
+       ========================================================== -->
+
+  <meta charset="utf-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1"
+
+
+
+  <title>
+    DCENTRIC | Web Development & Creative Technology in Dallas
+  </title>
+
+<meta
+name="description"
+content="Dallas–Fort Worth studio DCENTRIC designs and builds custom websites, web applications and visual identities."
+
+
+
+  <meta name="theme-color" content="#06090e">
+
+  <!-- Main stylesheet -->
+
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Main JavaScript -->
+
+  <script src="script.js" defer></script>
+
+  <!-- Founder layout only. Desktop text flows around the full portrait.
+       On phones the existing named grid areas put the heading first. -->
+
+  <style>
+    #approach .profile {
+      max-width: 1200px;
+      margin-inline: auto;
+      margin-bottom: clamp(38px, 4vw, 64px);
+    }
+    #approach .portrait {
+      display: block;
+      height: auto;
+      object-fit: contain;
+    }
+    #approach .bio p {
+      max-width: none;
+      line-height: 1.65;
+      text-wrap: pretty;
+    }
+    @media (min-width: 901px) {
+      /* A float frees the space below the image for the rest of the story. */
+      #approach .profile { display: flow-root; }
+      #approach .portrait {
+        float: right;
+        width: 49%;
+        margin: 0 0 1.25rem 5%;
+      }
+      #approach .identity h2 { font-size: clamp(54px, 6vw, 86px); }
+      #approach .bio p { font-size: clamp(17px, 1.36vw, 20px); }
+    }
+    @media (max-width: 900px) {
+      #approach .profile {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "name" "portrait" "bio";
+        gap: 24px;
+        max-width: 620px;
+      }
+      #approach .identity { grid-area: name; }
+      #approach .portrait { grid-area: portrait; width: 100%; margin: 0; }
+      #approach .bio { grid-area: bio; }
+      #approach .bio p:first-child { margin-top: 0; }
+    }
+  </style>
+
+</head>
+
+<body id="top">
+
+  <!-- ==========================================================
+       02. HEADER AND NAVIGATION
+       The DCENTRIC logo is embedded in styles.css.
+       Keep the logo class unchanged.
+       ========================================================== -->
+
+  <a class="skip" href="#main">
+    Skip to content
+  </a>
+
+  <header>
+
+<!-- DCENTRIC LOGO -->
+
+<a
+  href="#top"
+  class="logo"
+  aria-label="DCENTRIC home"
+></a>
+
+<!-- MOBILE MENU -->
+
+<button
+  id="menu"
+  type="button"
+  aria-controls="nav"
+  aria-expanded="false"
+>
+  Menu
+</button>
+
+<!-- MAIN NAVIGATION -->
+
+<nav id="nav">
+
+  <a href="#services">Services</a>
+
+  <a href="#work">Selected work</a>
+
+  <a href="#approach">Founder</a>
+
+  <a href="#process">Process</a>
+
+</nav>
+
+<!-- PRIMARY NAVIGATION BUTTON -->
+
+<a class="button outline" href="#contact">
+  Start a project
+  <span>↗</span>
+</a>
+
+  </header>
+
+  <main id="main">
+
+<!-- ==========================================================
+     03. HERO SECTION
+     Main DCENTRIC introduction and animated sculpture.
+
+     The canvas animation is controlled by script.js.
+     Do not remove the canvas or change the button IDs.
+     ========================================================== -->
+
+<section class="hero">
+
+  <div class="pitch">
+
+    <div class="eyebrow">
+
+      <i></i>
+
+      Creative technology studio
+
+    </div>
+
+    <h1>
+      Digital craft.
+      <br>
+      <span>Engineered.</span>
+    </h1>
+
+    <p>
+      We design and build custom websites, web apps and
+      visual identities for businesses ready to stand apart.
+    </p>
+
+    <div class="actions">
+
+      <a class="button" href="#contact">
+
+        Start a project
+
+        <span>↗</span>
+
+      </a>
+
+      <!--
+        VIDEO LINK 01
+        Opens the cinematic video player.
+      -->
+
+      <a
+        href="media/dcentric-hero.mp4"
+        data-film
+      >
+
+        <span aria-hidden="true">▶</span>
+
+        Watch the film · 0:08
+
+      </a>
+
+    </div>
+
+  </div>
+
+  <!-- ======================================================
+       03A. INTERACTIVE ANIMATED SCULPTURE
+       Animation presets are located inside script.js.
+
+       01 Flux
+       02 Orbit
+       03 Pulse
+       ====================================================== -->
+
+  <figure>
+
+    <canvas aria-hidden="true"></canvas>
+
+    <figcaption>
+
+      <button
+        id="prev"
+        type="button"
+        aria-label="Previous sculpture"
+      >
+        ←
+      </button>
+
+      <output id="scene">
+        01 / Flux
+      </output>
+
+      <button
+        id="next"
+        type="button"
+        aria-label="Next sculpture"
+      >
+        →
+      </button>
+
+      <button
+        id="motion"
+        type="button"
+        aria-label="Pause animation"
+      >
+        Ⅱ
+      </button>
+
+    </figcaption>
+
+  </figure>
+
+</section>
+
+<!-- ==========================================================
+     03B. LOCATION AND LIVE CLOCK
+     JavaScript automatically updates the Dallas time.
+     ========================================================== -->
+
+<div class="rail">
+
+  <a href="#services">
+    ↓ &nbsp; Scroll to explore
+  </a>
+
+  <span>
+
+    Dallas–Fort Worth, TX
+
+    &nbsp; / &nbsp;
+
+    <time></time>
+
+  </span>
+
+</div>
+
+<!-- ==========================================================
+     04. SERVICES AND PRICING
+     Keep the order of the services aligned with the
+     contact form dropdown.
+
+     JavaScript uses this order to preselect services.
+     ========================================================== -->
+
+<section id="services">
+
+  <div class="eyebrow">
+    01 / Services
+  </div>
+
+  <h2>
+    What we build<span>.</span>
+  </h2>
+
+  <div class="grid">
+
+    <!-- ======================================================
+         SERVICE 01
+         WEBSITE DESIGN AND DEVELOPMENT
+         ====================================================== -->
+
+    <article class="service-card glass-panel">
+
+      <div class="service-card-top">
+
+        <span>01</span>
+
+        <span class="service-icon">↗</span>
+
+      </div>
+
+      <h3>
+
+        Website design
+
+        <br>
+
+        &amp; development
+
+      </h3>
+
+      <p>
+        Distinctive, responsive websites that turn a strong
+        first impression into a useful next step.
+      </p>
+
+      <details>
+
+        <summary>
+          Scope and exclusions
+        </summary>
+
+        <div>
+
+          <strong>Includes</strong>
+
+          <p>
+            Discovery, agreed page designs, responsive build,
+            on-page SEO foundations, launch testing.
+          </p>
+
+        </div>
+
+        <div>
+
+          <strong>Not included unless scoped</strong>
+
+          <p>
+            Copywriting, photography, paid ads, ongoing SEO,
+            complex third-party subscriptions.
+          </p>
+
+        </div>
+
+      </details>
+
+      <div class="service-price">
+
+        Projects from
+
+        <strong>$3,500</strong>
+
+      </div>
+
+      <a href="#contact" class="card-link">
+
+        Discuss a website
+
+        <span>↗</span>
+
+      </a>
+
+    </article>
+
+    <!-- ======================================================
+         SERVICE 02
+         WEB APPLICATIONS AND DIGITAL PRODUCTS
+         ====================================================== -->
+
+    <article class="service-card glass-panel">
+
+      <div class="service-card-top">
+
+        <span>02</span>
+
+        <span class="service-icon">⌘</span>
+
+      </div>
+
+      <h3>
+
+        Web apps
+
+        <br>
+
+        &amp; digital products
+
+      </h3>
+
+      <p>
+        Purpose-built digital tools shaped around the people
+        who use them and the work they need to do.
+      </p>
+
+      <details>
+
+        <summary>
+          Scope and exclusions
+        </summary>
+
+        <div>
+
+          <strong>Includes</strong>
+
+          <p>
+            Product discovery, interface design, agreed
+            features, implementation, and testing.
+          </p>
+
+        </div>
+
+        <div>
+
+          <strong>Not included unless scoped</strong>
+
+          <p>
+            Legal/security certification, third-party platform
+            fees, indefinite support, unplanned features.
+          </p>
+
+        </div>
+
+      </details>
+
+      <div class="service-price">
+
+        Projects from
+
+        <strong>$8,500</strong>
+
+      </div>
+
+      <a href="#contact" class="card-link">
+
+        Discuss a product
+
+        <span>↗</span>
+
+      </a>
+
+    </article>
+
+    <!-- ======================================================
+         SERVICE 03
+         BRANDING AND VISUAL SYSTEMS
+         ====================================================== -->
+
+    <article class="service-card glass-panel">
+
+      <div class="service-card-top">
+
+        <span>03</span>
+
+        <span class="service-icon">◈</span>
+
+      </div>
+
+      <h3>
+
+        Brand &amp;
+
+        <br>
+
+        visual systems
+
+      </h3>
+
+      <p>
+        A sharper identity system that gives your business a
+        consistent, recognizable presence.
+      </p>
+
+      <details>
+
+        <summary>
+          Scope and exclusions
+        </summary>
+
+        <div>
+
+          <strong>Includes</strong>
+
+          <p>
+            Agreed identity direction, core visual assets,
+            color and type guidance, export files.
+          </p>
+
+        </div>
+
+        <div>
+
+          <strong>Not included unless scoped</strong>
+
+          <p>
+            Trademark searches, printing, extensive naming,
+            unlimited concepts or revisions.
+          </p>
+
+        </div>
+
+      </details>
+
+      <div class="service-price">
+
+        Projects from
+
+        <strong>$1,800</strong>
+
+      </div>
+
+      <a href="#contact" class="card-link">
+
+        Discuss your brand
+
+        <span>↗</span>
+
+      </a>
+
+    </article>
+
+    <!-- ======================================================
+         SERVICE 04
+         WEBSITE CARE AND OPTIMIZATION
+         ====================================================== -->
+
+    <article class="service-card glass-panel">
+
+      <div class="service-card-top">
+
+        <span>04</span>
+
+        <span class="service-icon">◎</span>
+
+      </div>
+
+      <h3>
+
+        Care &amp;
+
+        <br>
+
+        optimization
+
+      </h3>
+
+      <p>
+        Ongoing technical care to keep your digital presence
+        maintained, monitored, and moving forward.
+      </p>
+
+      <details>
+
+        <summary>
+          Scope and exclusions
+        </summary>
+
+        <div>
+
+          <strong>Includes</strong>
+
+          <p>
+            Agreed maintenance tasks, updates, backups,
+            small content changes, and a monthly check-in.
+          </p>
+
+        </div>
+
+        <div>
+
+          <strong>Not included unless scoped</strong>
+
+          <p>
+            Major redesigns, new features, third-party outages,
+            emergency coverage outside agreed hours.
+          </p>
+
+        </div>
+
+      </details>
+
+      <div class="service-price">
+
+        Plans from
+
+        <strong>$250 / month</strong>
+
+      </div>
+
+      <a href="#contact" class="card-link">
+
+        Discuss ongoing care
+
+        <span>↗</span>
+
+      </a>
+
+    </article>
+
+  </div>
+
+  <!-- PRICING DISCLAIMER -->
+
+  <p class="pricing-note">
+    Starting prices are planning estimates, not a final quote.
+    Final pricing depends on scope, content, integrations,
+    timeline, and third-party costs. Hosting, domains,
+    app-store fees, paid services, and taxes are quoted
+    separately where applicable.
+  </p>
+
+</section>
+
+<!-- ==========================================================
+     05. SELECTED WORK
+     DCENTRIC experimental technology and portfolio projects.
+
+     Update these URLs when dedicated project domains launch.
+     ========================================================== -->
+
+<section id="work">
+
+  <div class="eyebrow">
+    02 / Selected work
+  </div>
+
+  <h2>
+    Inside the lab<span>.</span>
+  </h2>
+
+  <div class="grid">
+
+    <!-- REPAIRIQ PROJECT -->
+
+    <a
+      href="https://dmarquesc.github.io/RepairIQ/"
+      class="case"
+    >
+
+      <div class="art chips" aria-hidden="true">
+
+        <b></b>
+        <b></b>
+        <b></b>
+        <b></b>
+        <b></b>
+        <b></b>
+        <b></b>
+        <b></b>
+
+      </div>
+
+      <h3>RepairIQ ↗</h3>
+
+      <p>
+        A diagnostic prototype that helps server technicians
+        review GPU failures and plan the next test.
+      </p>
+
+    </a>
+
+    <!-- V.I.B.E. PROJECT -->
+
+    <a
+      href="https://dmarquesc.github.io/VIBE/"
+      class="case"
+    >
+
+      <div
+        class="art orb"
+        aria-hidden="true"
+      ></div>
+
+      <h3>V.I.B.E. ↗</h3>
+
+      <p>
+        An experimental interface for a local AI assistant,
+        with a responsive 3D avatar at its center.
+      </p>
+
+    </a>
+
+  </div>
+
+</section>
+
+<!-- ==========================================================
+     06. FOUNDER AND CEO PROFILE
+     D’Marques Coleman
+
+     Current founder image location:
+     media/founder.png
+
+     Keep the image dimensions and portrait class for the
+     existing responsive layout.
+     ========================================================== -->
+
+<section
+  id="approach"
+  aria-labelledby="founder-name"
+>
+
+  <div class="profile">
+
+    <!-- FOUNDER PORTRAIT -->
+
+    <img
+      class="portrait"
+      loading="lazy"
+      decoding="async"
+      src="media/founder.png"
+      width="1122"
+      height="1402"
+      alt="D’Marques Coleman in his DCENTRIC polo and blazer, with the 214 Finally plaque and framed credentials behind him"
+    >
+
+    <!-- FOUNDER IDENTITY -->
+
+    <div class="identity">
+
+      <div class="eyebrow">
+        03 / The mind behind DCENTRIC
+      </div>
+
+      <h2 id="founder-name">
+
+        D’Marques
+
+        <br>
+
+        Coleman<span>.</span>
+
+      </h2>
+
+      <strong>
+        Founder &amp; CEO | Creative Technologist | Songwriter
+      </strong>
+
+    </div>
+
+    <!-- FOUNDER BIOGRAPHY -->
+
+    <div class="bio">
+
+      <p>
+        Before I ever wrote a line of code, I was writing lyrics.
+        Before I understood the architecture of a website, I understood
+        the architecture of a song. The importance of an introduction,
+        the anticipation of a buildup, the emotion behind a melody,
+        and the power of a hook that stays with you long after
+        the music stops.
+      </p>
+
+      <p>
+        As an R&amp;B songwriter, musician, and creative professional,
+        I’ve always been fascinated by the ability to take something
+        that exists only in the imagination and transform it into
+        something people can see, hear, feel, and experience.
+        That fascination eventually led me beyond the recording
+        studio, behind the camera, and into the world of technology.
+      </p>
+
+      <p>
+        My academic journey at Arizona State University, where I
+        studied Graphic Information Technology, gave me the technical
+        foundation to complement my creative instincts. Web development
+        became another instrument. Photography became another voice.
+        Videography became another way to tell a story. And suddenly,
+        the possibilities became limitless.
+      </p>
+
+      <p>
+        I founded DCENTRIC with a vision of creating a company where
+        artistry, innovation, and technology coexist. A place where
+        imagination is encouraged, convention is challenged, and
+        every line of code is written with the same intentionality
+        I would give every lyric in a song.
+      </p>
+
+      <p>
+        Whether I’m developing a website, designing an application,
+        capturing a moment, or exploring the possibilities of
+        artificial intelligence, my philosophy remains the same.
+        Create something meaningful. Make it unforgettable.
+        Give people something they can feel.
+      </p>
+
+      <p>
+        <strong>
+          After all, a masterpiece doesn’t always require a microphone.
+          Sometimes, all it takes is a keyboard.
+        </strong>
+      </p>
+
+      <a href="#contact" class="card-link">
+
+        Tell me about your project ↗
+
+      </a>
+
+    </div>
+
+  </div>
+
+  <!-- Founder quote spans both columns between the biography and film. -->
+  <div class="founder-quote" style="max-width: 900px; margin: 0 auto clamp(48px, 6vw, 96px); text-align: center;">
+    <blockquote style="margin: 0 0 1rem; font-size: clamp(1.4rem, 2.6vw, 2.5rem); line-height: 1.35;">
+      “I’ve spent years writing songs that people could feel.
+      Now I write code that brings imagination to life.
+      Different instruments. Same passion.”
+    </blockquote>
+    <strong style="color: #e5be85;">D’Marques Coleman</strong>
+    <br>
+    Founder &amp; CEO, DCENTRIC
+  </div>
+
+  <!-- ========================================================
+       06A. CINEMATIC PARALLAX VIDEO
+
+       CORRECT VIDEO LOCATION:
+       media/dcentric-hero.mp4
+
+       autoplay   Starts playback automatically when permitted.
+       muted      Allows silent background playback.
+       loop       Repeats the video continuously.
+       playsinline Keeps playback inside the page on mobile.
+       preload    Requests initial video metadata.
+       poster     Displays a thumbnail before playback.
+
+       JavaScript manages visibility and parallax movement.
+       ======================================================== -->
+
+  <div class="studio-film">
+
+    <div class="backdrop" aria-hidden="true">
+
+      <video
+        id="studio-video"
+        src="media/dcentric-hero.mp4"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster="media/film.jpg"
+      >
+
+        Your browser does not support HTML5 video.
+
+      </video>
+
+    </div>
+
+    <!-- VIDEO CONTROLS -->
+
+    <div class="studio-actions">
+
+      <!-- VIDEO LINK 02 -->
+
+      <a
+        href="media/dcentric-hero.mp4"
+        data-film
+      >
+
+        ▶ &nbsp; Watch the film · 0:08
+
+      </a>
+
+      <!-- PARALLAX PLAY AND PAUSE BUTTON -->
+
+      <button
+        id="studio-motion"
+        type="button"
+        hidden
+      >
+
+        Pause background
+
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ==========================================================
+     07. DEVELOPMENT PROCESS
+     Explains the DCENTRIC client experience from discovery
+     through launch and ongoing support.
+     ========================================================== -->
+
+<section id="process">
+
+  <div class="eyebrow">
+    04 / Process
+  </div>
+
+  <h2>
+    How we work<span>.</span>
+  </h2>
+
+  <!-- PHASE 01 -->
+
+  <article class="process-row">
+
+    <span class="process-num">01</span>
+
+    <div>
+
+      <h3>Discover</h3>
+
+      <p>
+        Goals, audience, requirements, constraints,
+        and the right-sized solution.
+      </p>
+
+    </div>
+
+    <span class="process-tag">ALIGN</span>
+
+  </article>
+
+  <!-- PHASE 02 -->
+
+  <article class="process-row">
+
+    <span class="process-num">02</span>
+
+    <div>
+
+      <h3>Define</h3>
+
+      <p>
+        Scope, deliverables, price, timeline, responsibilities,
+        and approval points in writing.
+      </p>
+
+    </div>
+
+    <span class="process-tag">AGREE</span>
+
+  </article>
+
+  <!-- PHASE 03 -->
+
+  <article class="process-row">
+
+    <span class="process-num">03</span>
+
+    <div>
+
+      <h3>Design &amp; build</h3>
+
+      <p>
+        Focused reviews, clear feedback windows,
+        purposeful development, and documented changes.
+      </p>
+
+    </div>
+
+    <span class="process-tag">CREATE</span>
+
+  </article>
+
+  <!-- PHASE 04 -->
+
+  <article class="process-row">
+
+    <span class="process-num">04</span>
+
+    <div>
+
+      <h3>Test &amp; launch</h3>
+
+      <p>
+        Review agreed functionality, device layouts,
+        content, and the launch checklist together.
+      </p>
+
+    </div>
+
+    <span class="process-tag">DELIVER</span>
+
+  </article>
+
+  <!-- PHASE 05 -->
+
+  <article class="process-row">
+
+    <span class="process-num">05</span>
+
+    <div>
+
+      <h3>Support &amp; evolve</h3>
+
+      <p>
+        Handoff, training, optional maintenance,
+        and a clear path for the next improvement.
+      </p>
+
+    </div>
+
+    <span class="process-tag">GROW</span>
+
+  </article>
+
+</section>
+
+<!-- ==========================================================
+     08. CONTACT AND PROJECT INQUIRY FORM
+
+     Replace YOUR_FORM_ID with your actual Formspree ID
+     when you are ready to receive customer inquiries.
+
+     Until configured, JavaScript allows users to download
+     their project brief.
+     ========================================================== -->
+
+<section id="contact" class="grid">
+
+  <div>
+
+    <div class="eyebrow">
+      05 / Contact
+    </div>
+
+    <h2>
+      Start a project<span>.</span>
+    </h2>
+
+    <p>
+      What should your customers be able to do?
+      Tell us what you have in mind.
+    </p>
+
+  </div>
+
+  <!-- CONTACT FORM -->
+
+  <form
+    class="contact-form glass-panel"
+    id="contact-form"
+    action="https://formspree.io/f/YOUR_FORM_ID"
+    method="POST"
+  >
+
+    <div class="form-heading">
+
+      <span class="eyebrow">
+        PROJECT INQUIRY
+      </span>
+
+      <span class="mono">
+        DC INTAKE / 01
+      </span>
+
+    </div>
+
+    <div class="form-grid">
+
+      <!-- CUSTOMER NAME -->
+
+      <label>
+
+        <span>Your name *</span>
+
+        <input
+          type="text"
+          name="name"
+          autocomplete="name"
+          required
+        >
+
+      </label>
+
+      <!-- CUSTOMER EMAIL -->
+
+      <label>
+
+        <span>Work email *</span>
+
+        <input
+          type="email"
+          name="email"
+          autocomplete="email"
+          required
+        >
+
+      </label>
+
+      <!-- COMPANY NAME -->
+
+      <label>
+
+        <span>Company</span>
+
+        <input
+          type="text"
+          name="company"
+          autocomplete="organization"
+        >
+
+      </label>
+
+      <!-- SERVICE SELECTION -->
+
+      <label>
+
+        <span>What do you need?</span>
+
+        <select name="service">
+
+          <option value="">
+            Select a service
+          </option>
+
+          <option>
+            Website design &amp; development
+          </option>
+
+          <option>
+            Web app or digital product
+          </option>
+
+          <option>
+            Brand &amp; visual system
+          </option>
+
+          <option>
+            Care &amp; optimization
+          </option>
+
+          <option>
+            Not sure yet
+          </option>
+
+        </select>
+
+      </label>
+
+      <!-- PROJECT BUDGET -->
+
+      <label>
+
+        <span>Estimated budget</span>
+
+        <select name="budget">
+
+          <option value="">
+            Choose a range
+          </option>
+
+          <option>Under $3,500</option>
+
+          <option>$3,500–$7,500</option>
+
+          <option>$7,500–$15,000</option>
+
+          <option>$15,000+</option>
+
+          <option>Need guidance</option>
+
+        </select>
+
+      </label>
+
+      <!-- PROJECT TIMELINE -->
+
+      <label>
+
+        <span>Ideal timing</span>
+
+        <select name="timing">
+
+          <option value="">
+            Choose a timeframe
+          </option>
+
+          <option>
+            As soon as practical
+          </option>
+
+          <option>
+            Within 1–2 months
+          </option>
+
+          <option>
+            Within 3–6 months
+          </option>
+
+          <option>
+            Just exploring
+          </option>
+
+        </select>
+
+      </label>
+
+      <!-- PROJECT DESCRIPTION -->
+
+      <label class="form-full">
+
+        <span>
+          Tell us about the project *
+        </span>
+
+        <textarea
+          name="message"
+          rows="5"
+          required
+          placeholder="The opportunity, the challenge, and what a successful outcome looks like…"
+        ></textarea>
+
+      </label>
+
+    </div>
+
+    <!-- CUSTOMER CONSENT -->
+
+    <label class="consent">
+
+      <input
+        type="checkbox"
+        name="consent"
+        required
+      >
+
+      <span>
+        I agree that DCENTRIC may contact me
+        about this inquiry.
+      </span>
+
+    </label>
+
+    <!-- SUBMIT BUTTON -->
+
+    <button
+      class="button"
+      type="submit"
+      disabled
+    >
+
+      Download brief ↓
+
+    </button>
+
+    <!-- FORM RESPONSE MESSAGE -->
+
+    <p id="form-message" role="status">
+
+      Online inquiries are offline.
+      Enable JavaScript to download a brief.
+
+    </p>
+
+  </form>
+
+</section>
+
+  </main>
+
+  <!-- ==========================================================
+       09. WEBSITE FOOTER
+       The copyright year updates automatically using JavaScript.
+       ========================================================== -->
+
+  <footer>
+
+© <span id="year"></span> DCENTRIC LLC
+
+<a href="#tracker">
+  Studio board
+</a>
+
+<a href="#top">
+  Back to top ↑
+</a>
+
+  </footer>
+
+  <!-- ==========================================================
+       10. DCENTRIC STUDIO PROJECT TRACKER
+
+       This board uses browser localStorage.
+
+       The board appears when the visitor selects Studio board
+       from the footer.
+
+       This section does not provide authentication or cloud
+       storage. Do not enter confidential client information.
+       ========================================================== -->
+
+  <section
+    class="tracker section-pad"
+    id="tracker"
+  >
+
+<div class="tracker-panel glass-panel">
+
+  <!-- TRACKER INTRODUCTION -->
+
+  <div class="tracker-copy">
+
+    <p class="eyebrow">
+      Local / Studio operations
+    </p>
+
+    <h2>
+
+      A clearer view
+
+      <br>
+
+      <span>of the work.</span>
+
+    </h2>
+
+    <p>
+      A lightweight project tracker prototype for your own
+      studio workflow. Add a project, update its status,
+      and keep a simple local overview.
+    </p>
+
+    <p class="tracker-warning">
+      Prototype only: tracker data stays in this browser.
+      It has no login, server, backups, or client access.
+      Don’t store confidential client information here.
+    </p>
+
+  </div>
+
+  <!-- TRACKER APPLICATION -->
+
+  <div class="tracker-app">
+
+    <div class="tracker-app-head">
+
+      <div>
+
+        <span class="live-dot"></span>
+
+        STUDIO BOARD
+
+        <span class="mono">
+          / LOCAL
+        </span>
+
+      </div>
+
+      <button
+        class="small-button"
+        id="add-project-button"
+        type="button"
+      >
+
+        + Add project
+
+      </button>
+
+    </div>
+
+    <!-- PROJECT STATISTICS -->
+
+    <div class="tracker-stats">
+
+      <!-- TOTAL PROJECTS -->
+
+      <div>
+
+        <span
+          class="stat-value"
+          id="project-count"
+        >
+          0
+        </span>
+
+        <span>PROJECTS</span>
+
+      </div>
+
+      <!-- ACTIVE PROJECTS -->
+
+      <div>
+
+        <span
+          class="stat-value"
+          id="active-count"
+        >
+          0
+        </span>
+
+        <span>IN PROGRESS</span>
+
+      </div>
+
+      <!-- COMPLETED PROJECTS -->
+
+      <div>
+
+        <span
+          class="stat-value"
+          id="complete-count"
+        >
+          0
+        </span>
+
+        <span>COMPLETE</span>
+
+      </div>
+
+    </div>
+
+    <!-- STORAGE ERROR MESSAGES -->
+
+    <p id="warning" role="alert"></p>
+
+    <!--
+      JavaScript dynamically inserts projects here.
+    -->
+
+    <div
+      class="project-list"
+      id="project-list"
+      aria-live="polite"
+    ></div>
+
+  </div>
+
+</div>
+
+  </section>
+
+  <!-- ==========================================================
+       11. ADD AND EDIT PROJECT WINDOW
+       JavaScript controls opening, closing, editing and saving.
+       ========================================================== -->
+
+  <dialog
+    class="project-dialog"
+    id="project-dialog"
+    aria-label="Project details"
+  >
+
+<form
+  id="project-form"
+  class="dialog-card"
+>
+
+  <div class="dialog-head">
+
+    <div>
+
+      <p class="eyebrow">
+        STUDIO BOARD
+      </p>
+
+      <h2>Add a project</h2>
+
+    </div>
+
+    <button
+      class="dialog-close"
+      type="button"
+      aria-label="Close"
+    >
+      ×
+    </button>
+
+  </div>
+
+  <!-- PROJECT NAME -->
+
+  <label>
+
+    Project name
+
+    <input
+      name="projectName"
+      required
+      maxlength="80"
+    >
+
+  </label>
+
+  <!-- CLIENT NAME -->
+
+  <label>
+
+    Client / organization
+
+    <input
+      name="clientName"
+      maxlength="80"
+    >
+
+  </label>
+
+  <!-- PROJECT STATUS -->
+
+  <label>
+
+    Status
+
+    <select name="projectStatus">
+
+      <option>Inquiry</option>
+
+      <option>Discovery</option>
+
+      <option>In progress</option>
+
+      <option>Review</option>
+
+      <option>Complete</option>
+
+    </select>
+
+  </label>
+
+  <!-- NEXT ACTION -->
+
+  <label>
+
+    Next step
+
+    <input
+      name="nextStep"
+      maxlength="120"
+      placeholder="e.g. Send proposal"
+    >
+
+  </label>
+
+  <!-- DIALOG ERROR MESSAGE -->
+
+  <p role="alert"></p>
+
+  <!-- SAVE AND CANCEL BUTTONS -->
+
+  <div class="dialog-actions">
+
+    <button
+      class="button button-quiet dialog-cancel"
+      type="button"
+    >
+
+      Cancel
+
+    </button>
+
+    <button
+      class="button button-primary"
+      type="submit"
+    >
+
+      Save project
+
+    </button>
+
+  </div>
+
+</form>
+
+  </dialog>
+
+  <!-- ==========================================================
+       12. DCENTRIC CINEMATIC VIDEO PLAYER
+
+       Both Watch the film buttons open this player.
+
+       IMPORTANT:
+       The video source must match the background video path.
+
+       CORRECT LOCATION:
+       media/dcentric-hero.mp4
+
+       Keep this dialog after the project dialog because the
+       current JavaScript uses the first dialog for project editing.
+       ========================================================== -->
+
+  <dialog
+    id="film"
+    aria-labelledby="film-title"
+    aria-describedby="film-description"
+  >
+
+<div class="dialog-head">
+
+  <strong id="film-title">
+
+    DCENTRIC / Studio film
+
+  </strong>
+
+  <button
+    type="button"
+    autofocus
+    aria-label="Close film"
+  >
+
+    Close ×
+
+  </button>
+
+</div>
+
+<!-- FULL CINEMATIC VIDEO PLAYER -->
+
+<video
+  controls
+  playsinline
+  preload="none"
+  src="media/dcentric-hero.mp4"
+>
+
+  Your browser does not support HTML5 video.
+
+</video>
+
+<!-- ACCESSIBLE VIDEO DESCRIPTION -->
+
+<p id="film-description">
+
+  The embroidered DCENTRIC logo releases a stream
+  of cyan code that forms a website.
+  Silent film, 8 seconds.
+
+</p>
+
+  </dialog>
+
+  <!-- ==========================================================
+       END OF DCENTRIC WEBSITE
+
+       HTML       Website structure
+       CSS        Visual styling and responsive layouts
+       JavaScript Animation and interactive functionality
+
+       Founder and CEO: D’Marques Coleman
+       Organization: DCENTRIC LLC
+       ========================================================== -->
+
+</body>
+
+</html>
