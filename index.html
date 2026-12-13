@@ -3,85 +3,59 @@
 <html lang="en">
 
 <head>
-
-  <!-- ==========================================================
-       01. WEBSITE CONFIGURATION AND SEO
-       Controls browser title, search descriptions and styling.
-       ========================================================== -->
-
   <meta charset="utf-8">
-
-<meta
-name="viewport"
-content="width=device-width, initial-scale=1"
-
-
-
-  <title>
-    DCENTRIC | Web Development & Creative Technology in Dallas
-  </title>
-
-<meta
-name="description"
-content="Dallas–Fort Worth studio DCENTRIC designs and builds custom websites, web applications and visual identities."
-
-
-
-  <meta name="theme-color" content="#06090e">
-
-  <!-- Main stylesheet -->
-
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dallas Web Design &amp; Development | DCENTRIC</title>
+  <meta name="description" content="DCENTRIC is a Dallas–Fort Worth creative technology studio building custom websites, web applications and visual identities. Founded by D’Marques Coleman.">
+  <meta name="author" content="D’Marques Coleman">
+  <link rel="me" href="https://github.com/dmarquesc">
+  <meta name="creator" content="D’Marques Coleman">
+  <meta name="publisher" content="DCENTRIC LLC">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#F8F8F3">
+  <meta name="color-scheme" content="light">
+  <link rel="canonical" href="https://dmarquesc.github.io/dcentric-site/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="sitemap" type="application/xml" href="sitemap.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="DCENTRIC">
+  <meta property="og:title" content="Dallas Web Design &amp; Development | DCENTRIC">
+  <meta property="og:description" content="Creative technology, custom websites and digital experiences from DCENTRIC, founded by D’Marques Coleman in Dallas–Fort Worth.">
+  <meta property="og:url" content="https://dmarquesc.github.io/dcentric-site/">
+  <meta property="og:image" content="https://dmarquesc.github.io/dcentric-site/media/social-share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="DCENTRIC founder D’Marques Coleman. Digital storytelling that inspires.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dallas Web Design &amp; Development | DCENTRIC">
+  <meta name="twitter:description" content="Creative technology, custom websites and digital experiences by D’Marques Coleman and DCENTRIC.">
+  <meta name="twitter:image" content="https://dmarquesc.github.io/dcentric-site/media/social-share.jpg">
+  <meta name="twitter:image:alt" content="DCENTRIC founder D’Marques Coleman. Digital storytelling that inspires.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-
-  <!-- Main JavaScript -->
-
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@graph":[
+      {"@type":"WebSite","@id":"https://dmarquesc.github.io/dcentric-site/#website","url":"https://dmarquesc.github.io/dcentric-site/","name":"DCENTRIC","publisher":{"@id":"https://dmarquesc.github.io/dcentric-site/#organization"},"inLanguage":"en-US"},
+      {"@type":"Organization","@id":"https://dmarquesc.github.io/dcentric-site/#organization","name":"DCENTRIC LLC","url":"https://dmarquesc.github.io/dcentric-site/","logo":{"@type":"ImageObject","url":"https://dmarquesc.github.io/dcentric-site/media/dcentric_logo.webp"},"founder":{"@id":"https://dmarquesc.github.io/dcentric-site/#founder"},"sameAs":["https://github.com/dmarquesc"]},
+      {"@type":"Person","@id":"https://dmarquesc.github.io/dcentric-site/#founder","name":"D’Marques Coleman","jobTitle":"Founder and CEO, Creative Technologist, Songwriter","worksFor":{"@id":"https://dmarquesc.github.io/dcentric-site/#organization"},"image":"https://dmarquesc.github.io/dcentric-site/media/founder.webp","sameAs":["https://github.com/dmarquesc"]},
+      {"@type":"WebPage","@id":"https://dmarquesc.github.io/dcentric-site/#webpage","url":"https://dmarquesc.github.io/dcentric-site/","name":"Dallas Web Design & Development | DCENTRIC","isPartOf":{"@id":"https://dmarquesc.github.io/dcentric-site/#website"},"about":{"@id":"https://dmarquesc.github.io/dcentric-site/#organization"},"author":{"@id":"https://dmarquesc.github.io/dcentric-site/#founder"},"inLanguage":"en-US"}
+    ]
+  }
+  </script>
   <script src="script.js" defer></script>
-
-  <!-- Founder layout only. Desktop text flows around the full portrait.
-       On phones the existing named grid areas put the heading first. -->
-
+  <!-- Responsive founder profile styles retained from the existing design. -->
   <style>
-    #approach .profile {
-      max-width: 1200px;
-      margin-inline: auto;
-      margin-bottom: clamp(38px, 4vw, 64px);
-    }
-    #approach .portrait {
-      display: block;
-      height: auto;
-      object-fit: contain;
-    }
-    #approach .bio p {
-      max-width: none;
-      line-height: 1.65;
-      text-wrap: pretty;
-    }
-    @media (min-width: 901px) {
-      /* A float frees the space below the image for the rest of the story. */
-      #approach .profile { display: flow-root; }
-      #approach .portrait {
-        float: right;
-        width: 49%;
-        margin: 0 0 1.25rem 5%;
-      }
-      #approach .identity h2 { font-size: clamp(54px, 6vw, 86px); }
-      #approach .bio p { font-size: clamp(17px, 1.36vw, 20px); }
-    }
-    @media (max-width: 900px) {
-      #approach .profile {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-areas: "name" "portrait" "bio";
-        gap: 24px;
-        max-width: 620px;
-      }
-      #approach .identity { grid-area: name; }
-      #approach .portrait { grid-area: portrait; width: 100%; margin: 0; }
-      #approach .bio { grid-area: bio; }
-      #approach .bio p:first-child { margin-top: 0; }
-    }
+    #approach .profile {max-width:1200px;margin-inline:auto;margin-bottom:clamp(38px,4vw,64px)}
+    #approach .portrait {display:block;height:auto;object-fit:contain}
+    #approach .bio p {max-width:none;line-height:1.65;text-wrap:pretty}
+    @media(min-width:901px){#approach .profile{display:flow-root}#approach .portrait{float:right;width:49%;margin:0 0 1.25rem 5%}#approach .identity h2{font-size:clamp(54px,6vw,86px)}#approach .bio p{font-size:clamp(17px,1.36vw,20px)}}
+    @media(max-width:900px){#approach .profile{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"name" "portrait" "bio";gap:24px;max-width:620px}#approach .identity{grid-area:name}#approach .portrait{grid-area:portrait;width:100%;margin:0}#approach .bio{grid-area:bio}#approach .bio p:first-child{margin-top:0}}
   </style>
-
 </head>
 
 <body id="top">
@@ -163,40 +137,31 @@ content="Dallas–Fort Worth studio DCENTRIC designs and builds custom websites,
     </div>
 
     <h1>
-      Digital craft.
+      Digital storytelling
       <br>
-      <span>Engineered.</span>
+      <span>that inspires.</span>
     </h1>
 
+    <h2 class="hero-subtitle">Web. Video. Music. Meaning.</h2>
+
     <p>
-      We design and build custom websites, web apps and
-      visual identities for businesses ready to stand apart.
+      We transform ideas into digital masterpieces through
+      purposeful web development, video, photography and music.
     </p>
 
     <div class="actions">
 
       <a class="button" href="#contact">
 
-        Start a project
+        Start Creating
 
         <span>↗</span>
 
       </a>
 
-      <!--
-        VIDEO LINK 01
-        Opens the cinematic video player.
-      -->
-
-      <a
-        href="media/dcentric-hero.mp4"
-        data-film
-      >
-
-        <span aria-hidden="true">▶</span>
-
-        Watch the film · 0:08
-
+      <a href="#work" class="portfolio-link">
+        View Portfolio
+        <span aria-hidden="true">↗</span>
       </a>
 
     </div>
@@ -300,7 +265,7 @@ content="Dallas–Fort Worth studio DCENTRIC designs and builds custom websites,
          WEBSITE DESIGN AND DEVELOPMENT
          ====================================================== -->
 
-    <article class="service-card glass-panel">
+    <article class="service-card glass-panel" data-visual="web">
 
       <div class="service-card-top">
 
@@ -378,7 +343,7 @@ content="Dallas–Fort Worth studio DCENTRIC designs and builds custom websites,
          WEB APPLICATIONS AND DIGITAL PRODUCTS
          ====================================================== -->
 
-    <article class="service-card glass-panel">
+    <article class="service-card glass-panel" data-visual="apps">
 
       <div class="service-card-top">
 
@@ -456,7 +421,7 @@ content="Dallas–Fort Worth studio DCENTRIC designs and builds custom websites,
          BRANDING AND VISUAL SYSTEMS
          ====================================================== -->
 
-    <article class="service-card glass-panel">
+    <article class="service-card glass-panel" data-visual="brand">
 
       <div class="service-card-top">
 
@@ -534,7 +499,7 @@ content="Dallas–Fort Worth studio DCENTRIC designs and builds custom websites,
          WEBSITE CARE AND OPTIMIZATION
          ====================================================== -->
 
-    <article class="service-card glass-panel">
+    <article class="service-card glass-panel" data-visual="care">
 
       <div class="service-card-top">
 
@@ -699,7 +664,7 @@ content="Dallas–Fort Worth studio DCENTRIC designs and builds custom websites,
      D’Marques Coleman
 
      Current founder image location:
-     media/founder.png
+     media/founder.webp
 
      Keep the image dimensions and portrait class for the
      existing responsive layout.
@@ -745,6 +710,7 @@ content="Dallas–Fort Worth studio DCENTRIC designs and builds custom websites,
       <strong>
         Founder &amp; CEO | Creative Technologist | Songwriter
       </strong>
+      <p class="brand-kicker">Multidisciplinary Creator · Built for Visionaries</p>
 
     </div>
 
@@ -846,12 +812,10 @@ content="Dallas–Fort Worth studio DCENTRIC designs and builds custom websites,
 
       <video
         id="studio-video"
-        src="media/dcentric-hero.mp4"
-        autoplay
         muted
         loop
         playsinline
-        preload="metadata"
+        preload="none"
         poster="media/film.jpg"
       >
 
@@ -1277,7 +1241,9 @@ content="Dallas–Fort Worth studio DCENTRIC designs and builds custom websites,
 
   <footer>
 
-© <span id="year"></span> DCENTRIC LLC
+<span>© <span id="year"></span> DCENTRIC LLC</span>
+
+<span class="footer-tagline">Transforming ideas into digital masterpieces.</span>
 
 <a href="#tracker">
   Studio board

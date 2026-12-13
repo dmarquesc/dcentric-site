@@ -32,9 +32,9 @@ document.addEventListener("keydown", event => {
 // 03 / Live ribbon sculpture. Each strand follows a closed polar curve.
 // Presets control the folds, twist and color of the light.
 const scenes = [
-  {name:"Flux", folds:3, twist:2, hue:193},
-  {name:"Orbit", folds:2, twist:3, hue:226},
-  {name:"Pulse", folds:5, twist:1, hue:174}
+  {name:"Flux", folds:3, twist:2, hue:48},
+  {name:"Orbit", folds:2, twist:3, hue:30},
+  {name:"Pulse", folds:5, twist:1, hue:18}
 ];
 const canvas = $("canvas");
 const ctx = canvas.getContext("2d");
@@ -55,7 +55,7 @@ function draw() {
   ctx.clearRect(-.5,-.5,1,1);
   ctx.globalCompositeOperation = "lighter";
   const light = ctx.createLinearGradient(-.33,-.25,.32,.3);
-  ["#165480","#b7efff","hsl("+hue+" 85% 44%)","#174979","#77ecff"].forEach(
+  ["#002396","#F8F8F3","hsl("+hue+" 95% 52%)","#1C1C1C","#FFD700"].forEach(
     (color,i) => light.addColorStop(i/4,color)
   );
   ctx.strokeStyle = light;
@@ -341,3 +341,46 @@ film.addEventListener("close", syncStudio);
 document.addEventListener("visibilitychange", syncStudio);
 window.addEventListener("scroll", queuePosition, {passive:true});
 window.addEventListener("resize", queuePosition);
+
+// 11 / Page-wide depth parallax. Move decorative section art by a few pixels
+// relative to each section's position; keep the effect off touch and reduced
+// motion devices, and only measure sections near the viewport.
+const finePointer = matchMedia("(pointer:fine)");
+const depthSections = [...document.querySelectorAll(".hero,#services,#work,#approach,#process,#contact")];
+const visibleDepthSections = new Set();
+let depthFrame = 0;
+function updateDepth() {
+  depthFrame = 0;
+  if (motionPreference.matches || !finePointer.matches) return;
+  const viewportMidpoint = innerHeight / 2;
+  for (const section of visibleDepthSections) {
+    const rect = section.getBoundingClientRect();
+    const distance = (rect.top + rect.height / 2 - viewportMidpoint) / innerHeight;
+    const offset = Math.max(-34, Math.min(34, distance * 26));
+    section.style.setProperty(section.classList.contains("hero") ? "--hero-parallax" : "--page-parallax", offset.toFixed(1) + "px");
+  }
+}
+function queueDepthUpdate() {
+  if (!depthFrame) depthFrame = requestAnimationFrame(updateDepth);
+}
+const depthObserver = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (entry.isIntersecting) visibleDepthSections.add(entry.target);
+    else visibleDepthSections.delete(entry.target);
+  }
+  queueDepthUpdate();
+}, {rootMargin:"120px 0px"});
+depthSections.forEach(section => depthObserver.observe(section));
+window.addEventListener("scroll", queueDepthUpdate, {passive:true});
+window.addEventListener("resize", queueDepthUpdate, {passive:true});
+motionPreference.addEventListener("change", () => {
+  if (motionPreference.matches) {
+    depthSections.forEach(section => {
+      section.style.removeProperty("--page-parallax");
+      section.style.removeProperty("--hero-parallax");
+    });
+    cancelAnimationFrame(depthFrame);
+    depthFrame = 0;
+  } else queueDepthUpdate();
+});
+finePointer.addEventListener("change", queueDepthUpdate);
