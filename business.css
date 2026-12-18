@@ -1,0 +1,34 @@
+#schedule22{padding:18px 0;border-block:1px solid #00239635;margin-block:24px}
+#schedule22 small,#attached22,#form-message{display:block;line-height:1.55;overflow-wrap:anywhere}
+#schedule22 small{margin-top:10px}
+#schedule22 select{max-width:100%}
+#estimateName{margin-bottom:20px}
+#attached22:empty{display:none}
+#attached22:not(:empty){padding:14px;background:#ecf1fc;color:#002396;border-left:4px solid #ffcb00}
+#review22{font-size:14px}
+.document22{width:min(720px,96vw);max-height:90svh;padding:clamp(20px,5vw,48px);color:#12204b;background:#fff;border:0;border-top:6px solid #002396;overflow-wrap:anywhere}
+.document22 h2{font-size:clamp(30px,4vw,48px);color:#002396;margin:20px 0 0}
+.document22 h3{margin:22px 0 10px}
+.document22 h4{margin:20px 0 6px;letter-spacing:0}
+.document22 p{white-space:pre-wrap;margin:8px 0 18px;font-size:16px}
+.document22 button:first-child{float:right}
+.money22{font-weight:600;font-size:26px;border-left:5px solid #ffd700;padding:8px 14px;background:#f2f5ff}
+.mark22,.sign22{font-size:12px!important;letter-spacing:.07em}
+.sign22{border-top:1px solid #ccc;padding-top:14px}
+#jobs details,#mail22 details{margin:18px 0;padding:16px;border:1px solid #00239642;border-radius:12px}
+#jobs summary,#mail22 summary{font-weight:600;color:#002396}
+#jobs label{margin-top:14px}
+#jobs textarea{min-height:110px}
+#jobs article,#mail22{overflow-wrap:anywhere}
+#mail22 pre{white-space:pre-wrap;font:inherit}
+#jobs button{margin-right:8px}
+@media print{
+ body:has(.document22[open])>*:not(.document22),.document22 .noPrint{display:none!important}
+ html:has(.document22[open]),body:has(.document22[open]){overflow:visible!important;background:white}
+ .document22[open]{position:static!important;width:100%;max-width:none;max-height:none;height:auto;overflow:visible;padding:6mm;margin:0;box-shadow:none}
+ .document22::backdrop{background:none;backdrop-filter:none}
+ .document22 h3,.document22 h4{break-after:avoid}
+}
+
+
+

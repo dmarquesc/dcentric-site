@@ -1,0 +1,35 @@
+body{background:#f4f6fa;color:#101d35}
+.room30{max-width:1080px;margin:auto;padding:40px 5vw 100px;overflow-wrap:anywhere}
+.room30 h1{font-size:clamp(40px,6vw,76px);margin:30px 0 12px;letter-spacing:-.055em}
+.room30 [hidden]{display:none!important}
+.room30 button,.room30 a.button{padding:11px 17px;border-radius:24px;border:1px solid #bdcbe0;background:white;color:#123579;font-size:14px;margin:5px 6px 5px 0;cursor:pointer}
+.room30 button:hover,.room30 button:focus-visible{background:#052975;color:white}
+.room30 button:disabled{opacity:.5}
+.room30 #login30{max-width:680px}
+.room30 #login30 button{background:#052975;color:white}
+.room30 input,.room30 select,.room30 textarea{display:block;width:100%;max-width:100%;margin:6px 0 12px;padding:12px;font:inherit}
+.room30 label{display:block;font-size:14px;font-weight:500}
+.room30 summary{cursor:pointer;color:#092f78;font-weight:600;padding:8px 0}
+#status{font-size:15px;color:#143e83}
+#desk32{margin:20px 0 35px;scroll-margin:18px}
+#desk32 .deskHero{padding:clamp(20px,4vw,42px);border-radius:23px;background:radial-gradient(ellipse at 95% 0%,#146576,transparent 53%),linear-gradient(120deg,#07142e,#122557);color:white}
+#desk32 .deskHero h2{font-size:clamp(34px,5vw,58px);letter-spacing:-.045em;margin:10px 0;color:white}
+#desk32 .deskHero small{color:#94f8eb;letter-spacing:.14em}
+#desk32 .deskHero button{background:#ffdc35;color:#081639;border:none}
+#desk32 .deskHero button+button{background:transparent;border:1px solid #ffffff75;color:white}
+#desk32 p{font-size:15px;line-height:1.55;margin:12px 0;color:inherit}
+#desk32 details,#desk32 .files32,#desk32 .key32{margin:12px 0;padding:13px 22px;border-radius:17px;background:white;border:1px solid #dae2ef}
+#desk32 .files32{position:static;padding-block:22px}
+#desk32 .files32:before,#desk32 .files32:after{display:none}
+#desk32 h3{font-size:25px;margin:0 0 18px}
+.filters32{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+.document32{border-top:1px solid #d8e2ee;padding:18px 0}
+.document32 h4{font-size:19px;margin:7px 0}
+.document32 pre,#print32 pre{white-space:pre-wrap;overflow-wrap:anywhere;font:400 16px/1.65 system-ui}
+#desk32 .notice32{border-left:3px solid #ffdc35;padding-left:12px}
+#print32{display:none}
+@media(max-width:560px){.filters32{display:block}#desk32 details,#desk32 .files32{padding:14px}}
+@media print{body:has(#print32:not(:empty))>*:not(#print32){display:none!important}#print32:not(:empty){display:block;background:white;color:black;padding:20px}#print32 strong{color:#133a88}#print32 h1{font-size:30px}}
+
+
+

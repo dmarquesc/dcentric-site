@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DCENTRIC studio film | DCENTRIC</title><meta name="description" content="Watch the DCENTRIC logo become a holographic website in eight seconds."><link rel="canonical" href="https://dmarquesc.github.io/dcentric-site/studio.html"><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap"><link rel="stylesheet" href="styles.css?v=214"><body><main class="detail"><div class="subhead"><a href="index.html" class="logo" aria-label="DCENTRIC home"></a><a href="index.html#work">Selected work ↗</a></div><p class="eyebrow">DCENTRIC studio film / Dallas–Fort Worth</p><h1>From the studio to the screen.</h1><p>Light moves through the embroidery on a black polo. The lettering breaks into streams of cyan code, then comes together as a website.</p><video style="aspect-ratio:16/9" controls autoplay muted loop playsinline preload="metadata" src="media/dcentric-hero.mp4?v=214"></video><ul><li>Logo animation</li><li>Motion direction</li><li>Responsive web integration</li></ul><strong>Studio project</strong><br><br><a class="button" href="index.html?service=7#estimate">Plan a project ↗</a> <a href="index.html#work">Selected work</a></main><script>
+(() => {
+  const card = document.querySelector('.visual.studio video');
+  const btn = document.querySelector('#cardPlay');
+  const film = document.querySelector('#film');
+  const messages = {
+    1:'Video loading stopped. Reload the page.',
+    2:'Video transfer failed. Check that the local server is running.',
+    3:'Video decoding failed. Use the supplied MP4.',
+    4:'Video unavailable. Check media/dcentric-hero.mp4 and the server.'
+  };
+  for (const video of document.querySelectorAll('video[autoplay]')) {
+    const note = document.createElement('p');
+    note.setAttribute('role','status');
+    note.style.cssText='padding:8px 12px;margin:0;color:#fff;background:#071c52;font-size:14px';
+    note.hidden = true;
+    (video===card ? video.closest('a') : video.closest('.backdrop') || video).after(note);
+    const say = text => { note.textContent = text; note.hidden = !text; };
+    const label = () => {
+      if(video===card) btn.textContent=video.paused?'Play preview':'Pause preview';
+    };
+    video.defaultMuted = video.muted = video.playsInline = video.loop = true;
+    let visible = false, stopped = false, pending = false, blocked = false;
+    const eligible = () => visible && !document.hidden && !film?.open && !stopped;
+    function failure(){
+      say(messages[video.error?.code] || 'Video failed to load. Check media/dcentric-hero.mp4.');
+      label();
+    }
+    async function start(manual=false){
+      if(!manual && (!eligible() || blocked)) return;
+      if(video.error && !manual) return failure();
+      if(pending || !video.paused) return;
+      pending=true;
+      try {
+        if(video.error) video.load();
+        video.muted=true;
+        await video.play();
+      } catch(err){
+        if(video.error) failure();
+        else if(err.name!=='AbortError'){
+          blocked=true;
+          say(err.name==='NotAllowedError' ?
+            'Autoplay blocked. Press Play'+(video===card?' preview.':' on the video.') :
+            'Playback failed ('+err.name+'). Press Play to retry.');
+        }
+      } finally { pending=false; label(); }
+    }
+    function sync(){
+      if(!visible || document.hidden || film?.open) video.pause();
+      else start();
+    }
+    video.addEventListener('playing',()=>{ blocked=false; stopped=false; say(''); label(); });
+    video.addEventListener('pause',()=>{
+      if(visible && !document.hidden && !film?.open && !pending && !video.error) stopped=true;
+      label();
+    });
+    video.addEventListener('error',failure);
+    video.addEventListener('canplay',()=>start());
+    document.addEventListener('visibilitychange',sync);
+    window.addEventListener('pageshow',sync);
+    film?.addEventListener('close',sync);
+    if(video===card) btn.onclick=()=>{
+      if(video.paused){stopped=false;blocked=false;start(true);}
+      else {stopped=true;video.pause();}
+    };
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(([entry])=>{
+        visible=entry.isIntersecting;
+        sync();
+      }).observe(video);
+    } else {visible=true;sync();}
+    label();
+    if(video.error) failure();
+  }
+})();
+</script>
+</body></html>

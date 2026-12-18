@@ -1,0 +1,99 @@
+#guide{padding:0;width:min(500px,94vw);max-height:90svh;overflow:auto;border-radius:24px;border:1px solid #b6c4ee}
+.vHead,.vRow{display:flex;align-items:center;gap:8px}
+.vHead{position:sticky;top:0;z-index:1;padding:18px 22px;background:radial-gradient(ellipse at left,#16349d,#051441);color:white;gap:16px}
+#guide .vHead h2{font-size:24px;margin:0;color:#fff}
+.vHead small{color:#fada57}
+#guide .vHead button{margin-left:auto;border:1px solid #ffffff55;border-radius:50%;color:white;width:40px;height:40px;padding:0;font-size:24px}
+
+.vBody{padding:20px}
+#chat30{max-height:29svh;overflow:auto;overscroll-behavior:contain}
+#chat30 p{background:#e7edfc;color:#102357;border-radius:16px 16px 16px 2px;padding:13px 16px;margin:6px 20px 10px 0;font-size:15px;overflow-wrap:anywhere}
+#chat30 .mine30{background:#062596;color:white;margin:6px 0 10px 28px;border-radius:16px 16px 2px 16px}
+#guide summary{font-size:15px;padding:10px 0}
+#guide #advice{font-size:14px;color:#002396;margin:6px 0 12px}
+#talk30 textarea{resize:vertical;min-height:70px;border-radius:12px}
+.vRow{flex-wrap:wrap;margin:10px 0}
+.vRow button,.vRow a.button{border:1px solid #00239655;font-size:13px;border-radius:22px;min-height:42px;padding:9px 14px}
+.vRow .send30{background:#ffd700;color:#111848;font-weight:bold;margin-left:auto}
+.vRow [aria-pressed=true]{background:#09278d;color:white}
+.vBody small,.room30 small{display:block;font-size:12px;color:#495067}
+.room30{max-width:1050px}
+#login30{max-width:560px}
+#login30 form,#login30 details,.room30 #jobs article{padding:clamp(16px,3vw,32px);border:1px solid #1327722b;background:#fff;border-radius:20px;margin-block:18px;box-shadow:0 12px 40px #09297c08}
+.room30 .button{padding:14px 24px}
+.room30 input,.room30 textarea,.room30 select{border:1px solid #26458e55;background:#fcfcfa;color:#081536;border-radius:10px}
+.room30 label{margin-bottom:14px}
+#metrics30{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin-bottom:28px}
+#metrics30 div{background:linear-gradient(130deg,#041852,#052da5);color:#fff;border-radius:16px;padding:20px;overflow-wrap:anywhere}
+#metrics30 strong{display:block;font-size:clamp(22px,3vw,34px)}
+#metrics30 small{color:#ffdc42}
+.room30 #jobs p{font-size:16px;margin:14px 0}
+#jobs .pay30{padding:20px;background:#f1f4ff;margin-top:24px;border-radius:14px}
+#jobs .pay30::before,#jobs .pay30::after{display:none}
+#jobs h3{margin:10px 0;color:#052697}
+#account30 button:hover{color:#101427}
+#guide #onboard30{margin:16px 0;padding:16px;border-radius:14px;background:#fff}
+#guide #onboard30 label{display:grid;gap:4px;margin:10px 0;font-size:14px}
+#guide #onboard30 input,#guide #onboard30 select{width:100%;height:auto;accent-color:#002396}
+#guide #onboard30 legend{color:#002396;font-weight:600}
+
+/* V.I.B.E. 3.0.2. The source animation includes the lettering. */
+.liveOrb {
+  position:relative;
+  display:block;
+  width:100%;
+  aspect-ratio:1;
+  border-radius:50%;
+  overflow:hidden;
+  background:#032398;
+  box-shadow:0 3px 14px #00123442,0 0 16px #22dafa55;
+  pointer-events:none;
+}
+.liveOrb > img, .visual.vibe .liveOrb > img, #previewArt .visual.vibe .liveOrb > img {
+  position:absolute;
+  inset:-16% auto auto -16%;
+  width:132%;
+  height:132%;
+  max-width:none;
+  max-height:none;
+  object-fit:contain;
+  border-radius:0;
+  display:block;
+}
+#guideBtn {
+  padding:0;
+  border:0;
+  background:transparent;
+  box-shadow:none;
+}
+#guideBtn .liveOrb,.orbLink .liveOrb { transition:transform .2s,box-shadow .2s }
+#guideBtn:is(:hover,:focus-visible) .liveOrb,.orbLink:hover .liveOrb {
+  transform:scale(1.06);
+  box-shadow:0 0 20px #21deff99,0 6px 24px #3917ba60;
+}
+#guideBtn:active .liveOrb { transform:scale(.95) }
+#guideBtn:focus-visible,.orbLink:focus-visible { outline:3px solid #ffdf24;outline-offset:4px }
+#guide .vHead .liveOrb { flex:0 0 53px;width:53px;height:53px }
+.visual.vibe .liveOrb { width:min(39%,29svh) }
+.orbLink { display:block;width:90px;margin:24px 0;border-radius:50% }
+#chat30 p:not(.mine30) { position:relative;margin-left:36px }
+#chat30 p:not(.mine30)::before {
+  content:"";
+  position:absolute;
+  left:-36px;
+  top:6px;
+  width:29px;
+  height:29px;
+  border-radius:50%;
+  background:center / 132% no-repeat url("media/vibe-orb.gif");
+}
+@media (max-width:400px) {
+  #guide .vHead { padding:12px;gap:10px }
+  #guide .vHead .liveOrb { flex-basis:46px;width:46px;height:46px }
+}
+@media (prefers-reduced-motion:reduce) {
+  #guideBtn .liveOrb,.orbLink .liveOrb { transition:none;transform:none!important }
+}
+
+
+

@@ -29,121 +29,12 @@ document.addEventListener("keydown", event => {
   }
 });
 
-// 03 / Live ribbon sculpture. Each strand follows a closed polar curve.
-// Presets control the folds, twist and color of the light.
-const scenes = [
-  {name:"Flux", folds:3, twist:2, hue:48},
-  {name:"Orbit", folds:2, twist:3, hue:30},
-  {name:"Pulse", folds:5, twist:1, hue:18}
-];
-const canvas = $("canvas");
-const ctx = canvas.getContext("2d");
 const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
-let paused = motionPreference.matches;
-let visible = false;
-let scene = 0;
-let phase = 0;
-let frame = 0;
-let last = 0;
-
-function draw() {
-  const {folds, twist, hue} = scenes[scene];
-  const {sin, cos, PI} = Math;
-  const size = canvas.width;
-  // Use normalized coordinates so the shape scales with the viewport.
-  ctx.setTransform(size, 0, 0, size, size/2, size/2);
-  ctx.clearRect(-.5,-.5,1,1);
-  ctx.globalCompositeOperation = "lighter";
-  const light = ctx.createLinearGradient(-.33,-.25,.32,.3);
-  ["#002396","#F8F8F3","hsl("+hue+" 95% 52%)","#1C1C1C","#FFD700"].forEach(
-    (color,i) => light.addColorStop(i/4,color)
-  );
-  ctx.strokeStyle = light;
-  for (let j=0; j<126; j++) {
-    const v = j/125;
-    ctx.beginPath();
-    for (let k=0; k<=300; k++) {
-      const t = k*2*PI/300;
-      const wave = folds*t + phase;
-      const angle = t + .48 + .14*sin(phase);
-      const r = .263 + .066*sin(wave + v*2.9) + .085*(v-.5);
-      const x = r*cos(angle) + .063*cos(twist*t + v*3.6 - phase);
-      const y = r*sin(angle) + .067*sin(twist*t + v*3.6 - phase);
-      ctx.lineTo(x,y);
-    }
-    ctx.closePath();
-    ctx.globalAlpha = .24 + .5*Math.pow(cos(v*8),6);
-    ctx.lineWidth = j%9 === 0 ? .0016 : .00082;
-    ctx.stroke();
-  }
-  ctx.globalAlpha = 1;
-}
-// Limit drawing to 24 fps and stop scheduling frames off screen.
-function animate(now) {
-  if (now-last >= 1000/24) {
-    phase += Math.min(80, now-last)*.00026;
-    last = now;
-    draw();
-  }
-  frame = requestAnimationFrame(animate);
-}
-function syncMotion() {
-  cancelAnimationFrame(frame);
-  $("#motion").textContent = paused ? "▶" : "Ⅱ";
-  $("#motion").setAttribute("aria-label", paused ? "Play animation" : "Pause animation");
-  if (visible && !paused && !$("#film").open) frame = requestAnimationFrame(animate);
-}
-new ResizeObserver(() => {
-  canvas.width = canvas.height = Math.min(1500, canvas.clientWidth*devicePixelRatio);
-  draw();
-}).observe(canvas);
-new IntersectionObserver(([entry]) => {
-  visible = entry.isIntersecting;
-  syncMotion();
-}).observe(canvas);
-motionPreference.onchange = () => {
-  paused = motionPreference.matches;
-  syncMotion();
-};
-$("#motion").onclick = () => {
-  paused = !paused;
-  syncMotion();
-};
-function changeScene(direction) {
-  scene = (scene + direction + scenes.length) % scenes.length;
-  $("#scene").textContent = "0" + (scene+1) + " / " + scenes[scene].name;
-  draw();
-}
-$("#prev").onclick = () => changeScene(-1);
-$("#next").onclick = () => changeScene(1);
-
 // 04 / Preselect the package visitors clicked. Option zero is the prompt.
 const inquiry = $("#contact-form");
 document.querySelectorAll(".card-link").forEach((link,index) => {
   link.onclick = () => inquiry.elements.service.selectedIndex = index+1;
 });
-
-// 05 / Use native POST after configuring Formspree. Until then, save a local brief.
-const offline = inquiry.action.includes("YOUR_FORM_ID");
-const submit = inquiry.querySelector("button");
-submit.disabled = false;
-submit.textContent = offline ? "Download brief ↓" : "Send inquiry ↗";
-$(".consent").hidden = offline;
-$(".consent").style.display = offline ? "none" : "flex";
-inquiry.elements.consent.disabled = offline;
-$("#form-message").textContent = offline
-  ? "Online inquiries are offline. Download a text copy for your records. Nothing will be sent."
-  : "We’ll use your details only to respond to your inquiry.";
-inquiry.onsubmit = event => {
-  if (!offline) return;
-  event.preventDefault();
-  const lines = Array.from(new FormData(inquiry), ([key,value]) => key + ": " + value);
-  const link = document.createElement("a");
-  link.href = URL.createObjectURL(new Blob([lines.join("\n")], {type:"text/plain"}));
-  link.download = "DCENTRIC-brief.txt";
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-};
 
 // 06 / Keep the original storage key and field names to reuse existing records.
 // A different origin, browser or profile has a separate board.
@@ -273,8 +164,9 @@ if (typeof film.showModal === "function") {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       film.showModal();
-      syncStudio();
-      cancelAnimationFrame(frame);
+      resumeStudio = !backgroundFilm.paused;
+      backgroundFilm.pause();
+
       // Native controls remain available if automatic playback is blocked.
       player.play().catch(() => player.focus());
     });
@@ -283,64 +175,13 @@ if (typeof film.showModal === "function") {
   film.addEventListener("close", () => {
     player.pause();
     player.currentTime = 0;
-    syncMotion();
+    if(resumeStudio) backgroundFilm.play().catch(()=>{});
+
   });
 }
 
-// 10 / Studio parallax. Share the MP4 URL with the full player and start
-// downloading only when the section reaches the viewport.
 const backgroundFilm = $("#studio-video");
-const backdrop = $(".backdrop");
-const studioToggle = $("#studio-motion");
-let inView = false;
-let still = motionPreference.matches;
-let scrollFrame = 0;
-backgroundFilm.muted = true;
-studioToggle.hidden = false;
-
-// Limit travel to 5% of the visible window. CSS supplies at least 6% overscan.
-function positionFilm() {
-  scrollFrame = 0;
-  if (!inView || still || film.open || motionPreference.matches) return;
-  const rect = backdrop.getBoundingClientRect();
-  const progress = 1 - 2 * (rect.top + rect.height / 2) / (innerHeight + rect.height);
-  const offset = Math.max(-1, Math.min(1, progress)) * rect.height * 0.05;
-  backgroundFilm.style.setProperty("--drift", offset + "px");
-}
-function queuePosition() {
-  if (inView && !still && !scrollFrame) scrollFrame = requestAnimationFrame(positionFilm);
-}
-function syncStudio() {
-  studioToggle.textContent = still ? "Play background" : "Pause background";
-  if (!inView || still || film.open || document.hidden) {
-    backgroundFilm.pause();
-    return;
-  }
-  if (!backgroundFilm.hasAttribute("src")) backgroundFilm.src = player.src;
-  queuePosition();
-  backgroundFilm.play().catch(error => {
-    // Pausing a pending play request while scrolling away is normal.
-    if (error.name === "AbortError") return;
-    still = true;
-    studioToggle.textContent = "Play background";
-  });
-}
-new IntersectionObserver(([entry]) => {
-  inView = entry.isIntersecting;
-  syncStudio();
-}).observe(backdrop);
-studioToggle.onclick = () => {
-  still = !still;
-  syncStudio();
-};
-motionPreference.addEventListener("change", () => {
-  still = motionPreference.matches;
-  syncStudio();
-});
-film.addEventListener("close", syncStudio);
-document.addEventListener("visibilitychange", syncStudio);
-window.addEventListener("scroll", queuePosition, {passive:true});
-window.addEventListener("resize", queuePosition);
+let resumeStudio = false;
 
 // 11 / Page-wide depth parallax. Move decorative section art by a few pixels
 // relative to each section's position; keep the effect off touch and reduced
@@ -384,3 +225,157 @@ motionPreference.addEventListener("change", () => {
   } else queueDepthUpdate();
 });
 finePointer.addEventListener("change", queueDepthUpdate);
+
+// Studio planner. Use the same service and timeline choices as the inquiry.
+const service = inquiry.elements.service;
+const kind = $("#kind"), when = $("#when");
+kind.innerHTML = service.innerHTML;
+kind.options[0].remove();
+when.innerHTML = inquiry.elements.timing.innerHTML;
+const prices = ["", ...[...kind.options].map(option=>{const item=studio.scope(option.value);return item.base?studio.usd(item.base)+(item.monthly?" / month":""):"";})];
+const extras = ["Online booking","Payments","Customer login","Original photography","Custom animation","AI assistant"];
+for (const item of extras) {
+  const label = document.createElement("label");
+  const box = document.createElement("input");
+  box.type = "checkbox";
+  box.value = item;
+  label.append(box,item);
+  $("#extras").append(label);
+}
+function plan(){
+  const price = prices[kind.selectedIndex+1];
+  const additions = [...document.querySelectorAll("#extras input:checked")].map(x=>x.value);
+  $("#total").textContent = price ? "From "+price : "Custom quote";
+  $("#scope").textContent = [kind.value,...additions,when.value || "Timing open"].join(" · ");
+}
+function pick(n){
+  kind.selectedIndex = n-1;
+  plan();
+}
+const requested = Number(new URLSearchParams(location.search).get("service"));
+pick(Number.isInteger(requested)&&requested>0&&requested<=kind.length?requested:1);
+$("#estimate").onchange=plan;
+$("#guideBtn").onclick=()=>$("#guide").showModal();
+$("#choose").onclick=()=>$("#guide").close();
+for(const [label,n,answer] of [
+  ["Get more inquiries",1,"Start with a website. Bring an example of your best customer and the action they should take."],
+  ["Simplify a workflow",2,"Choose a web app. Tell us which step takes your team the most time."],
+  ["Launch a brand",3,"Start with identity design. Share what you want customers to remember."],
+  ["Improve my site",4,"Choose website care. Include your current URL and the first issue to fix."],
+  ["Plan a shoot",6,"Choose photography. Tell us where the images will appear."],
+  ["Tell a story",7,"Choose video production. Bring a target length and a first idea for the opening shot."],
+  ["Explore AI",8,"Start with a prototype. Pick one repeatable question to answer."],
+  ["Create a soundtrack",9,"Choose music production. Share the mood and the length of the cut."]
+]){
+  const b=document.createElement("button");
+  b.textContent=label;
+  b.onclick=()=>{
+    for(const option of $("#goals").children) option.setAttribute("aria-pressed",String(option===b));
+    pick(n);
+    $("#advice").textContent=answer+" "+$("#total").textContent+".";
+  };
+  $("#goals").append(b);
+}
+
+studio.planner();
+
+// 2.1 / Sticky navigation and reading progress
+(() => {
+  const header = $("header");
+  const nav = $("#nav");
+  const destinations = [...nav.querySelectorAll("a")].map(link => [link,$(link.hash)]);
+  let queued = false;
+  function updatePosition(){
+    queued = false;
+    const range = document.documentElement.scrollHeight - innerHeight;
+    header.style.setProperty("--read",range>0 ? Math.max(0,Math.min(1,scrollY/range)) : 0);
+    header.classList.toggle("scrolled",scrollY>12);
+    let active;
+    for (const [link,target] of destinations) {
+      if (target.getBoundingClientRect().top <= header.offsetHeight+65) active=link;
+    }
+    if ($("#contact").getBoundingClientRect().top <= header.offsetHeight+65) active=null;
+    for (const [link] of destinations){
+      if(link===active) link.setAttribute("aria-current","location");
+      else link.removeAttribute("aria-current");
+    }
+  }
+  function queue(){
+    if(!queued){ queued=true; requestAnimationFrame(updatePosition); }
+  }
+  window.addEventListener("scroll",queue,{passive:true});
+  window.addEventListener("resize",queue);
+  new ResizeObserver(queue).observe(document.body);
+  updatePosition();
+  document.addEventListener("click",e=>{
+    if(nav.classList.contains("open") && !header.contains(e.target)) toggleMenu(false);
+  });
+  header.addEventListener("focusout",e=>{
+    if(e.relatedTarget && !header.contains(e.relatedTarget)) toggleMenu(false);
+  });
+  matchMedia("(max-width:1050px)").addEventListener("change",()=>toggleMenu(false));
+
+  // Animate once on arrival. Content remains visible if scripts are unavailable.
+  const observer = new IntersectionObserver(entries=>{
+    for (const item of entries) if(item.isIntersecting){
+      if(!motionPreference.matches) item.target.classList.add("arrive");
+      observer.unobserve(item.target);
+    }
+  },{rootMargin:"0px 0px -4% 0px"});
+  document.querySelectorAll(".service-card,.project,.process-row,.portrait-link,.founder-quote,.directory,#estimate .ticket,section:not(.hero) > h2").forEach(el=>observer.observe(el));
+
+  const projects=[...document.querySelectorAll(".project")];
+  const filters=[...document.querySelectorAll("[data-filter]")];
+  const preview=$("#preview");
+  const visible=()=>projects.filter(item=>!item.hidden);
+  let current;
+  $("#filters").hidden=false;
+  for (const button of filters) button.onclick=()=>{
+    for(const option of filters) option.setAttribute("aria-pressed",String(option===button));
+    const category=button.dataset.filter;
+    for(const item of projects) item.hidden=category!=="all" && item.dataset.kind!==category;
+    const count=visible().length;
+    $("#resultCount").textContent=String(count).padStart(2,"0")+" project"+(count===1?"":"s");
+  };
+  function show(item){
+    current=item;
+    $("#previewArt").replaceChildren(item.querySelector(".visual").cloneNode(true));
+    $("#previewTitle").textContent=item.querySelector("h3").firstChild.textContent.trim();
+    $("#previewTag").textContent=item.querySelector(".project-meta").textContent;
+    $("#previewCopy").replaceChildren(item.querySelector("template").content.cloneNode(true));
+    preview.querySelector(".browse").hidden=visible().length<2;
+    if(!preview.open) preview.showModal();
+    preview.scrollTop=0;
+    const clip=preview.querySelector("video");
+    if(clip){clip.controls=true;clip.muted=true;clip.play().catch(()=>{});}
+  }
+  preview.addEventListener("close",()=>$("#previewArt").replaceChildren());
+  function step(direction){
+    const items=visible();
+    show(items[(items.indexOf(current)+direction+items.length)%items.length]);
+  }
+  $("#backProject").onclick=()=>step(-1);
+  $("#nextProject").onclick=()=>step(1);
+  preview.addEventListener("keydown",e=>{
+    if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
+      e.preventDefault();
+      step(e.key==="ArrowRight"?1:-1);
+    }
+  });
+  if(typeof preview.showModal==="function"){
+    for(const item of projects){
+      const button=item.querySelector(".peek");
+      button.hidden=false;
+      button.onclick=()=>show(item);
+    }
+    $(".portrait-link").onclick=e=>{
+      if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+      e.preventDefault();
+      $("#portraitView").showModal();
+    };
+  }
+})();
+
+
+
+
